@@ -6,7 +6,7 @@
 int readFile(char studentId[10]);
 int CompareAswer(int stdIndex,char *correctanswers, char answers[60][60]);
 void printMissQuestion(int missedCount, int stdIndex, char *correctanswers,char answers[60][60]);
-void printReport(int missedCount,char NAME[20][60],char ID[50][60],char answers[60][60],char *correctanswers);
+void printReport(int missedCount,char NAME[20][60],char ID[50][60],char answers[60][60],char *correctanswers,int count);
 int main()//start main function
 {
     char NAME[20][60]; 
@@ -26,7 +26,6 @@ int main()//start main function
     fscanf(cfile,"%s",correctanswers);//save correctanswers from the file into an array. 
     /********asking user to enter student Id********/
     char  studentId[15]={"  "};//variable to store entered student Id
-    sfile = fopen("StudentsAnswers.dat", "r");//read from the file
     readFile(studentId);//calling the function
     // setting the ID to upper case
     int i = 0;
@@ -38,7 +37,7 @@ int main()//start main function
     }
     /******************* statements to save studnet index****************************/
     int stdIndex =-1;
-    for(int i=0;i<15;i++)
+    for(int i=0;i<line;i++)
     {
        if(strcmp(ID[i],studentId) == 0)
         {  
@@ -80,7 +79,7 @@ int main()//start main function
 /****************************** end of statements ********************/    
     fclose(sfile);//closing the-
     fclose(cfile);//-files
-    printReport(missedCount,NAME,ID,answers,correctanswers);//calling the function to execute 
+    printReport(missedCount,NAME,ID,answers,correctanswers,line);//calling the function to execute 
     return 0;//returning 0 to main function indicates that the function implemented successfully 
 }
 /******************creating a function to get the student Id from the user*******************/
@@ -126,16 +125,14 @@ void printMissQuestion(int missedCount, int stdIndex, char *correctanswers,char 
     
 }
 /*******************function to store the exam information into a file*********************************/
-void printReport(int missedCount,char NAME[20][60],char ID[50][60],char answers[60][60],char *correctanswers)
+void printReport(int missedCount,char NAME[20][60],char ID[50][60],char answers[60][60],char *correctanswers,int count)
 {
-   FILE*in;
    FILE*output;
-   in=fopen("StudentsAnswers.dat","r");
    output=fopen("output.txt","w");
    fprintf(output,"LIST OF STUDENTS AND GRADES\n");
    fprintf(output,"NAME\t        ID\t          PRECENTAGE\t     GRADE");
     
-   for(int j=0;j<15;j++)
+   for(int j=0;j<count;j++)
    {      missedCount=0;
      for(int y=0;y<20;y++)
      {
@@ -167,6 +164,5 @@ void printReport(int missedCount,char NAME[20][60],char ID[50][60],char answers[
         fprintf(output,"      %4.f%%\t ",PRE);  
         fprintf(output,"  %8c\t",gred);
     }
-   fclose(in);
    fclose(output);
 }

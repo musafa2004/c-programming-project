@@ -1,11 +1,3 @@
-/******************************************************************************
-
-Welcome to GDB Online.
-GDB online is an online compiler and debugger tool for C, C++, Python, Java, PHP, Ruby, Perl,
-C#, OCaml, VB, Swift, Pascal, Fortran, Haskell, Objective-C, Assembly, HTML, CSS, JS, SQLite, Prolog.
-Code, Compile, Run and Debug online from anywhere in world.
-
-*******************************************************************************/
 #include <stdio.h>
 #include <math.h>
 #define VAL 10
@@ -65,7 +57,7 @@ int main()
                break;
         }
             printf("Choose again? Y/N>> ");
-            scanf("%s",&sentinel);
+            scanf(" %c",&sentinel); // the space skips the leftover Enter key
 
     }
     cat(line,carbDV ,cat1);
@@ -82,7 +74,7 @@ int main()
      fprintf(bfile,"\t      %.2lf%%(%-3s)  ",probDV[i],cat2[i]);
      fprintf(bfile,"\t      %.2lf%%(%-3s) \n",fatDV[i],cat3[i]);
   }
-  fprintf(bfile,"The four cereal type produce an average %%DV of: \n");
+  fprintf(bfile,"The %d cereal types produce an average %%DV of: \n", line);
   fprintf(bfile,"carbohydrate :%.2lf%%\nProtein      :%.2lf%%\nFat          :%.2lf%%",ave_DV(line,carbDV),ave_DV(line,probDV),ave_DV(line,fatDV));
 
     fclose(bfile);
@@ -120,7 +112,7 @@ void category(int line,double *y,char cereal[10][15]){
             case 3:
             {
               for(int i=0; i < line;i++){
-                if(y[i] > 20)
+                if(y[i] >= 20)
                 {
                   printf("%s \n", cereal[i]);
                  }
@@ -159,7 +151,7 @@ void f_DV(int line,double *x,double *y)
 {
   for(int i =0;i<line;i++)
   {
-    y[i] = (x[i]/50)*100;
+    y[i] = (x[i]/65)*100; // daily value for fat is 65 g
   }
   return ;
 }
@@ -171,7 +163,7 @@ double ave_DV(int line, double *x)
 {
     y+= x[i];
 }
-return (y/10);
+return (y/line); // average over the cereals actually read
 }
 
 void cat(int line , double *x,char cat[][20])
@@ -179,7 +171,7 @@ void cat(int line , double *x,char cat[][20])
 
   for(int i=0;i<line;i++){
 
-    if(x[i] < 5)
+    if(x[i] <= 5)
     {
      cat[i][0]='L';
      cat[i][1]='o';
